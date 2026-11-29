@@ -26,3 +26,7 @@ Começa por [`pt/AGENTS.md`](pt/AGENTS.md).
 | `TESTS.md` | Unit and E2E scenarios (iPhone/PC) | Escenarios unitarios y E2E | Cenários unitários e E2E |
 
 This kit contains **specifications only**, no code. Your agent writes the code for your setup.
+
+## License · Licencia · Licença
+
+[MIT](LICENSE) © 2026 JooRibas
