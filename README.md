@@ -27,6 +27,11 @@ Começa por [`pt/AGENTS.md`](pt/AGENTS.md).
 
 This kit contains **specifications only**, no code. Your agent writes the code for your setup.
 
+## Support · Apoyo · Apoio
+
+If this kit helped you, you can buy me a coffee · Si te ha servido, puedes invitarme a un café · Se te foi útil, podes pagar-me um café:
+[☕ ko-fi.com/jooribas](https://ko-fi.com/jooribas)
+
 ## License · Licencia · Licença
 
 [MIT](LICENSE) © 2026 JooRibas
