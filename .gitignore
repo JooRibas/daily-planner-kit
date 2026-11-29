@@ -2,3 +2,16 @@
 *.swp
 .env
 secrets/
+
+# App artefacts (never commit data or dependencies)
+*.db
+*.db-*
+*.sqlite*
+data/
+backups/
+node_modules/
+__pycache__/
+.venv/
+.pytest_cache/
+test-results/
+playwright-report/

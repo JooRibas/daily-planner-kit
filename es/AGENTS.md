@@ -20,6 +20,12 @@ Instrucciones para el agente de IA (Claude Code, Codex, Cursor…) que va a cons
    recuperación, decisiones (fecha, decisión, motivo, alternativa) y registro de cambios.
 9. Si algo de la especificación no encaja con la realidad (límites de la API, del dispositivo), **pregunta**; no inventes
    comportamiento.
+10. **Versión del kit.** Apunta la de `VERSION` en `DECISIONS.md` y `BLUEPRINT.md`. No edites los ficheros del kit
+    (ficheros de la raíz, `.github/`, `docs/`, `en/`, `es/`, `pt/`): el código, el README y los ignores propios de la app
+    van en `app/`, y las notas del proyecto en `DECISIONS.md` y `BLUEPRINT.md`. Si hay conflicto en un fichero del kit,
+    quédate con la versión del kit.
+11. **Actualizar el kit.** Cuando el usuario traiga una versión nueva (`git pull --no-rebase --no-edit kit main`), lee `CHANGELOG.md` desde la
+    versión apuntada hasta la nueva, propone un plan solo con lo que cambia en su app (con pruebas) y espera «proceed». Después actualiza la versión apuntada.
 
 ## Pila recomendada
 

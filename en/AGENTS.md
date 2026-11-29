@@ -19,6 +19,12 @@ Instructions for the AI agent (Claude Code, Codex, Cursor…) that will build th
 8. **Document** in the project's `BLUEPRINT.md`: architecture, inventory (no secrets), rules, API, operations, recovery,
    decisions (date, decision, reason, alternative) and change log.
 9. If something in the spec doesn't fit reality (API or device limits), **ask**; don't invent behaviour.
+10. **Kit version.** Record the one in `VERSION` in `DECISIONS.md` and `BLUEPRINT.md`. Don't edit the kit files (root
+    files, `.github/`, `docs/`, `en/`, `es/`, `pt/`): the app's code, README and extra ignores go in `app/`, and project
+    notes in `DECISIONS.md` and `BLUEPRINT.md`. On a conflict in a kit file, keep the kit's version.
+11. **Updating the kit.** When the user brings in a new version (`git pull --no-rebase --no-edit kit main`), read `CHANGELOG.md` from the
+    recorded version to the new one, propose a plan with only what changes in their app (with tests) and wait for
+    "proceed". Then update the recorded version.
 
 ## Recommended stack
 

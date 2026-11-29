@@ -1,5 +1,7 @@
 # Daily Planner Kit
 
+**v0.1.0** (testing · en pruebas · em testes) · [CHANGELOG](CHANGELOG.md)
+
 **EN** · A kit for your AI coding agents to build a private daily planner web app: plan your day in 5 minutes, one most
 important task (MIT), a "waiting" list that asks you to decide, a nightly job that starts tomorrow with a clean slate,
 and an evening "close the day" ritual. Your data lives in Notion, AppFlowy or a local SQLite database — your choice.
@@ -34,87 +36,99 @@ Começa por [`pt/AGENTS.md`](pt/AGENTS.md).
 ### EN
 
 You need: a computer (or a small home server) where the app will run, ideally with Docker; a coding agent such as
-**Claude Code** (paid Claude plan or API key), or Codex, Cursor, Gemini CLI…; and `git`.
+**Claude Code** (paid Claude plan or API key), or Codex, Cursor, Gemini CLI…; and `git` with your name and e-mail set
+(`git config --global user.name "…"` and `user.email "…"`), or the agent's first commit fails. On Windows, use WSL.
+The agent installs the rest (Python, Playwright…) when it gets there.
 
-1. **Install Claude Code** (see the official docs at docs.claude.com) and sign in by running `claude` once.
-2. **Accept the GitHub invitation** to this repository (e-mail or github.com/notifications).
-3. **Copy the kit into a new folder** for your project and cut the link to this repo, so your code and secrets never
-   end up here:
+1. **Install Claude Code** (see the official docs at docs.claude.com) and sign in by running `claude` once. The
+   first time you open a folder it asks whether you trust it: say yes for your project folder.
+2. **Copy the kit into a new folder** for your project. Renaming the remote to `kit` keeps the link only for pulling
+   new kit versions; your code and secrets are never sent here:
    ```bash
    git clone https://github.com/JooRibas/daily-planner-kit.git my-planner
    cd my-planner
-   git remote remove origin
+   git remote rename origin kit
    ```
-4. **Start the agent** in that folder and give it the first instruction:
+3. **Start the agent** in that folder and give it the first instruction:
    ```bash
    claude
    ```
    > Read AGENTS.md and start with the onboarding.
-5. **Answer the questionnaire** (about 15 minutes: language, where your data lives, hosting, login, holidays, palette…).
+4. **Answer the questionnaire** (about 15 minutes: language, where your data lives, hosting, login, holidays, palette…).
    The agent writes your answers to `DECISIONS.md`; read it and say **"proceed"** if it's right.
-6. **Go phase by phase.** Before each phase the agent tells you what it will do and waits for your "proceed". It will
+5. **Go phase by phase.** Before each phase the agent tells you what it will do and waits for your "proceed". It will
    ask before anything that can't be undone or that faces the internet. Typical total: a few sessions over 1–2 weeks.
-7. **Use it for 2–4 weeks**, then ask the agent to review the usage log and suggest improvements.
+6. **Use it for 2–4 weeks**, then ask the agent to review the usage log and suggest improvements.
+7. **New kit version?** Run `git pull --no-rebase --no-edit kit main` and tell the agent: *"The kit was updated; read CHANGELOG.md and
+   propose what to change."*
 
 Other agents: Codex and Cursor read `AGENTS.md` by themselves; with any other, start by telling it to
-read `AGENTS.md`. If you later want your own copy on GitHub, create a **private** repo and add it as `origin`.
+read `AGENTS.md`. If you later want your own copy on GitHub, create a **private** repo and add it as `origin` (`git remote add origin …` and `git push -u origin main`); keep `kit` for updates.
 
 ### ES
 
 Necesitas: un ordenador (o un pequeño servidor en casa) donde correrá la app, mejor con Docker; un agente de
-programación como **Claude Code** (plan de pago de Claude o clave de API), o Codex, Cursor, Gemini CLI…; y `git`.
+programación como **Claude Code** (plan de pago de Claude o clave de API), o Codex, Cursor, Gemini CLI…; y `git` con tu
+nombre y correo configurados (`git config --global user.name "…"` y `user.email "…"`), o fallará el primer commit del
+agente. En Windows, usa WSL. El resto (Python, Playwright…) lo instala el agente cuando toque.
 
-1. **Instala Claude Code** (guía oficial en docs.claude.com) e inicia sesión ejecutando `claude` una vez.
-2. **Acepta la invitación de GitHub** a este repositorio (por correo o en github.com/notifications).
-3. **Copia el kit en una carpeta nueva** para tu proyecto y corta el enlace con este repo, para que tu código y tus
-   secretos nunca acaben aquí:
+1. **Instala Claude Code** (guía oficial en docs.claude.com) e inicia sesión ejecutando `claude` una vez. La primera
+   vez que abras una carpeta te preguntará si confías en ella: di que sí en la de tu proyecto.
+2. **Copia el kit en una carpeta nueva** para tu proyecto. Renombrar el remoto a `kit` mantiene el enlace solo para
+   traer versiones nuevas del kit; tu código y tus secretos nunca se envían aquí:
    ```bash
    git clone https://github.com/JooRibas/daily-planner-kit.git mi-planificador
    cd mi-planificador
-   git remote remove origin
+   git remote rename origin kit
    ```
-4. **Arranca el agente** en esa carpeta y dale la primera instrucción:
+3. **Arranca el agente** en esa carpeta y dale la primera instrucción:
    ```bash
    claude
    ```
    > Lee AGENTS.md y empieza con el cuestionario.
-5. **Responde al cuestionario** (unos 15 minutos: idioma, dónde viven tus datos, alojamiento, acceso, festivos,
+4. **Responde al cuestionario** (unos 15 minutos: idioma, dónde viven tus datos, alojamiento, acceso, festivos,
    paleta…). El agente guarda tus respuestas en `DECISIONS.md`; léelo y di **«proceed»** si está bien.
-6. **Avanza fase a fase.** Antes de cada fase el agente te cuenta qué va a hacer y espera tu «proceed». Te preguntará
+5. **Avanza fase a fase.** Antes de cada fase el agente te cuenta qué va a hacer y espera tu «proceed». Te preguntará
    antes de cualquier cosa que no se pueda deshacer o que salga a internet. Lo normal: varias sesiones en 1–2 semanas.
-7. **Úsala 2–4 semanas** y luego pide al agente que revise el registro de uso y proponga mejoras.
+6. **Úsala 2–4 semanas** y luego pide al agente que revise el registro de uso y proponga mejoras.
+7. **¿Versión nueva del kit?** Ejecuta `git pull --no-rebase --no-edit kit main` y dile al agente: *«El kit se ha actualizado; lee
+   CHANGELOG.md y propón qué cambiar».*
 
 Otros agentes: Codex y Cursor leen `AGENTS.md` solos; con cualquier otro, empieza diciéndole que lea
-`AGENTS.md`. Si más adelante quieres tu copia en GitHub, crea un repo **privado** y añádelo como `origin`.
+`AGENTS.md`. Si más adelante quieres tu copia en GitHub, crea un repo **privado** y añádelo como `origin` (`git remote add origin …` y `git push -u origin main`); deja `kit` para las actualizaciones.
 
 ### PT
 
 Precisas de: um computador (ou um pequeno servidor em casa) onde a app vai correr, de preferência com Docker; um agente
-de programação como o **Claude Code** (plano pago do Claude ou chave de API), ou Codex, Cursor, Gemini CLI…; e `git`.
+de programação como o **Claude Code** (plano pago do Claude ou chave de API), ou Codex, Cursor, Gemini CLI…; e `git` com
+o teu nome e email configurados (`git config --global user.name "…"` e `user.email "…"`), senão o primeiro commit do
+agente falha. No Windows, usa o WSL. O resto (Python, Playwright…) é instalado pelo agente quando for preciso.
 
-1. **Instala o Claude Code** (guia oficial em docs.claude.com) e inicia sessão executando `claude` uma vez.
-2. **Aceita o convite do GitHub** para este repositório (por email ou em github.com/notifications).
-3. **Copia o kit para uma pasta nova** para o teu projeto e corta a ligação a este repo, para que o teu código e os
-   teus segredos nunca venham parar aqui:
+1. **Instala o Claude Code** (guia oficial em docs.claude.com) e inicia sessão executando `claude` uma vez. Na
+   primeira vez que abrires uma pasta, pergunta se confias nela: diz que sim na do teu projeto.
+2. **Copia o kit para uma pasta nova** para o teu projeto. Mudar o nome do remoto para `kit` mantém a ligação só para
+   trazer versões novas do kit; o teu código e os teus segredos nunca são enviados para aqui:
    ```bash
    git clone https://github.com/JooRibas/daily-planner-kit.git o-meu-planeador
    cd o-meu-planeador
-   git remote remove origin
+   git remote rename origin kit
    ```
-4. **Arranca o agente** nessa pasta e dá-lhe a primeira instrução:
+3. **Arranca o agente** nessa pasta e dá-lhe a primeira instrução:
    ```bash
    claude
    ```
    > Lê o AGENTS.md e começa pelo questionário.
-5. **Responde ao questionário** (uns 15 minutos: idioma, onde vivem os teus dados, alojamento, acesso, feriados,
+4. **Responde ao questionário** (uns 15 minutos: idioma, onde vivem os teus dados, alojamento, acesso, feriados,
    paleta…). O agente guarda as respostas em `DECISIONS.md`; lê-o e diz **«proceed»** se estiver bem.
-6. **Avança fase a fase.** Antes de cada fase o agente diz-te o que vai fazer e espera pelo teu «proceed». Vai
+5. **Avança fase a fase.** Antes de cada fase o agente diz-te o que vai fazer e espera pelo teu «proceed». Vai
    perguntar antes de qualquer coisa que não se possa desfazer ou que fique exposta à internet. O normal: várias
    sessões em 1–2 semanas.
-7. **Usa-a 2–4 semanas** e depois pede ao agente que analise o registo de uso e proponha melhorias.
+6. **Usa-a 2–4 semanas** e depois pede ao agente que analise o registo de uso e proponha melhorias.
+7. **Versão nova do kit?** Executa `git pull --no-rebase --no-edit kit main` e diz ao agente: *«O kit foi atualizado; lê o CHANGELOG.md e
+   propõe o que mudar».*
 
 Outros agentes: o Codex e o Cursor leem o `AGENTS.md` sozinhos; com qualquer outro, começa por lhe dizer que
-leia o `AGENTS.md`. Se mais tarde quiseres a tua cópia no GitHub, cria um repo **privado** e adiciona-o como `origin`.
+leia o `AGENTS.md`. Se mais tarde quiseres a tua cópia no GitHub, cria um repo **privado** e adiciona-o como `origin` (`git remote add origin …` e `git push -u origin main`); mantém `kit` para as atualizações.
 
 ## Contents · Contenido · Conteúdo
 
@@ -125,6 +139,7 @@ leia o `AGENTS.md`. Se mais tarde quiseres a tua cópia no GitHub, cria um repo 
 | `SPEC.md` | Flows, business rules, nightly job, data model, API, security | Flujos, reglas, job, datos, API, seguridad | Fluxos, regras, job, dados, API, segurança |
 | `DESIGN.md` | Neutral visual system and palettes | Sistema visual neutro y paletas | Sistema visual neutro e paletas |
 | `TESTS.md` | Unit and E2E scenarios (iPhone/PC) | Escenarios unitarios y E2E | Cenários unitários e E2E |
+| `VERSION`, `CHANGELOG.md` | Kit version and changes | Versión y cambios del kit | Versão e alterações do kit |
 | `docs/screenshots/` | Mockup screenshots | Capturas de la maqueta | Capturas da maqueta |
 
 This kit contains **specifications only**, no code. Your agent writes the code for your setup.
